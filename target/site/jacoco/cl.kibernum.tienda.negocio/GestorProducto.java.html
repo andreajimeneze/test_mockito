@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GestorProducto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">activdad3</a> &gt; <a href="index.source.html" class="el_package">cl.kibernum.tienda.negocio</a> &gt; <span class="el_source">GestorProducto.java</span></div><h1>GestorProducto.java</h1><pre class="source lang-java linenums">package cl.kibernum.tienda.negocio;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import cl.kibernum.tienda.models.Producto;
+import cl.kibernum.tienda.services.ServicioDescuento;
+
+public class GestorProducto {
+    private ServicioDescuento servicioDescuento;
+
+<span class="fc" id="L12">    public GestorProducto(ServicioDescuento servicioDescuento) {</span>
+<span class="fc" id="L13">        this.servicioDescuento = servicioDescuento;</span>
+<span class="fc" id="L14">    }</span>
+
+    public List&lt;Producto&gt; aplicarDescuentos(List&lt;Producto&gt; listaProductos) {
+<span class="fc" id="L17">        return listaProductos.stream()</span>
+<span class="fc" id="L18">            .map(p -&gt; new Producto(p.getNombre(), servicioDescuento.aplicarDescuento(p)))</span>
+<span class="fc" id="L19">            .collect(Collectors.toList());</span>
+    }
+    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
