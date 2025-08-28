@@ -43,6 +43,6 @@ public class GestorProductoTest {
 
         assertThat(listaConDescuentos)
             .hasSize(2)
-            .extracting(Producto::getPrecio);        
+            .extracting(Producto::getPrecio);   
     }
 }
